@@ -1,4 +1,4 @@
-// ─── Student Data ────────────────────────────────────────────────────────────
+
 let students = [
   { id: 1, name: "Aarav Sharma",  records: [1, 1, 1, 0, 1] },
   { id: 2, name: "Priya Patel",   records: [1, 1, 0, 1, 1] },
@@ -13,7 +13,7 @@ let students = [
 let nextId   = 9;
 let todayMark = {}; // { studentId: 'present' | 'absent' }
 
-// ─── Set Today's Date ────────────────────────────────────────────────────────
+
 document.getElementById('date-label').textContent =
   new Date().toLocaleDateString('en-IN', {
     weekday: 'long',
@@ -22,8 +22,7 @@ document.getElementById('date-label').textContent =
     day:     'numeric',
   });
 
-// ─── Helper: Calculate Attendance % ─────────────────────────────────────────
-// Combines past records with today's mark (if any) and returns a rounded %
+
 function calcPct(records, todayStatus) {
   const all = [...records];
   if (todayStatus === 'present') all.push(1);
@@ -32,7 +31,6 @@ function calcPct(records, todayStatus) {
   return Math.round((all.filter(r => r === 1).length / all.length) * 100);
 }
 
-// ─── Helper: Progress Bar Color ──────────────────────────────────────────────
 function barColor(p) {
   if (p === null) return '#d1d5db';
   if (p >= 75)    return '#16a34a';
@@ -40,7 +38,6 @@ function barColor(p) {
   return '#dc2626';
 }
 
-// ─── Helper: Percentage Text Color ───────────────────────────────────────────
 function textColor(p) {
   if (p === null) return '#9ca3af';
   if (p >= 75)    return '#15803d';
@@ -48,7 +45,7 @@ function textColor(p) {
   return '#b91c1c';
 }
 
-// ─── Render Table ────────────────────────────────────────────────────────────
+
 function render() {
   const tbody = document.getElementById('student-tbody');
 
@@ -104,7 +101,7 @@ function render() {
   updateStats();
 }
 
-// ─── Update Summary Stats ─────────────────────────────────────────────────────
+
 function updateStats() {
   const total   = students.length;
   const present = Object.values(todayMark).filter(v => v === 'present').length;
@@ -120,21 +117,18 @@ function updateStats() {
   document.getElementById('stat-pct').textContent     = overallPct;
 }
 
-// ─── Mark a Student ───────────────────────────────────────────────────────────
-// Clicking the same button again un-marks the student
 function mark(id, status) {
   if (todayMark[id] === status) delete todayMark[id];
   else todayMark[id] = status;
   render();
 }
 
-// ─── Mark All Students ────────────────────────────────────────────────────────
+
 function markAll(status) {
   students.forEach(s => { todayMark[s.id] = status; });
   render();
 }
 
-// ─── Add a New Student ────────────────────────────────────────────────────────
 function addStudent() {
   const input = document.getElementById('name-input');
   const name  = input.value.trim();
