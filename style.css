@@ -17,7 +17,6 @@ body {
   margin: 0 auto;
 }
 
-/* ── Header ── */
 .header {
   margin-bottom: 2rem;
   padding-bottom: 1rem;
@@ -37,7 +36,7 @@ body {
   margin-top: 4px;
 }
 
-/* ── Stats ── */
+
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -69,7 +68,7 @@ body {
 .stat-value.green { color: #16a34a; }
 .stat-value.red   { color: #dc2626; }
 
-/* ── Overall % Banner ── */
+
 .pct-banner {
   background: #2563eb;
   color: #fff;
@@ -86,7 +85,7 @@ body {
 .pct-banner .label { font-size: 14px; opacity: 0.85; }
 .pct-banner .value { font-size: 28px; font-weight: 700; }
 
-/* ── Controls ── */
+
 .controls {
   display: flex;
   gap: 10px;
@@ -132,7 +131,7 @@ body {
 .btn-red           { background: #dc2626; color: #fff; }
 .btn-red:hover     { background: #b91c1c; }
 
-/* ── Table ── */
+
 .table-wrap {
   background: #ffffff;
   border-radius: 12px;
@@ -172,7 +171,7 @@ tbody td {
   vertical-align: middle;
 }
 
-/* ── Badge ── */
+
 .badge {
   display: inline-block;
   padding: 4px 12px;
@@ -185,7 +184,7 @@ tbody td {
 .badge-absent   { background: #fee2e2; color: #b91c1c; }
 .badge-unmarked { background: #f3f4f6; color: #6b7280; }
 
-/* ── Progress Bar ── */
+
 .bar-wrap {
   display: flex;
   align-items: center;
@@ -212,7 +211,6 @@ tbody td {
   min-width: 38px;
 }
 
-/* ── Action Buttons ── */
 .actions { display: flex; gap: 6px; }
 
 .act-btn {
@@ -241,7 +239,7 @@ tbody td {
   border-color: #fca5a5;
 }
 
-/* ── Remove Button ── */
+
 .remove-btn {
   background: none;
   border: none;
@@ -259,7 +257,7 @@ tbody td {
   color: #dc2626;
 }
 
-/* ── Empty State ── */
+
 .empty-row td {
   text-align: center;
   padding: 3rem;
@@ -267,7 +265,7 @@ tbody td {
   font-size: 14px;
 }
 
-/* ── Responsive ── */
+
 @media (max-width: 600px) {
   .stats-grid { grid-template-columns: 1fr 1fr; }
   .bar-track  { display: none; }
