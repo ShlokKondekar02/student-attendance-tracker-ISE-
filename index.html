@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Attendance Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <h1>Student Attendance Tracker</h1>
+    <p id="date-label"></p>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">Total Students</div>
+      <div class="stat-value blue" id="stat-total">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Present Today</div>
+      <div class="stat-value green" id="stat-present">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Absent Today</div>
+      <div class="stat-value red" id="stat-absent">0</div>
+    </div>
+  </div>
+
+  <!-- Overall % Banner -->
+  <div class="pct-banner">
+    <span class="label">Overall class attendance today</span>
+    <span class="value" id="stat-pct">—</span>
+  </div>
+
+  <!-- Add Student + Bulk Controls -->
+  <div class="controls">
+    <input id="name-input" type="text" placeholder="Enter student name..." maxlength="50" />
+    <button class="btn btn-primary" onclick="addStudent()">+ Add Student</button>
+    <button class="btn btn-green"   onclick="markAll('present')">All Present</button>
+    <button class="btn btn-red"     onclick="markAll('absent')">All Absent</button>
+  </div>
+
+  <!-- Student Table -->
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Student Name</th>
+          <th>Today's Status</th>
+          <th>Attendance %</th>
+          <th>Mark Attendance</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="student-tbody"></tbody>
+    </table>
+  </div>
+
+</div>
+
+<!-- JavaScript linked externally -->
+<script src="script.js"></script>
+
+</body>
+</html>
